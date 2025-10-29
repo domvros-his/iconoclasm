@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Η Εποχή της Εικονομαχίας</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        h1 {
+            text-align: center;
+            font-size: 2.5em;
+            color: #4a148c;
+        }
+        h2 {
+            font-size: 1.8em;
+            margin-top: 0;
+            color: #4a148c; 
+        }
+        p, li {
+            font-size: 1.1em;
+            line-height: 1.7;
+        }
+        .intro {
+            font-size: 1.2em;
+            font-style: italic;
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .section {
+            margin-bottom: 20px;
+        }
+        
+        /* Στυλ για τις πτυσσόμενες ενότητες */
+        details {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            background-color: #fafafa;
+        }
+        
+        summary {
+            padding: 15px 20px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #4a148c;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        /* Προσθήκη ενός βέλους που γυρίζει */
+        summary::after {
+            content: '▼';
+            font-size: 0.8em;
+            transition: transform 0.2s;
+        }
+        
+        details[open] summary::after {
+            transform: rotate(180deg);
+        }
+
+        .details-content {
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .highlight {
+            background-color: #f9f2ff;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #d1c4e9;
+        }
+        .columns {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap; 
+        }
+        .column {
+            flex: 1;
+            padding: 15px;
+            border-radius: 5px;
+            min-width: 300px; 
+        }
+        .column-iconoclasts {
+            background-color: #ffebee; /* Απαλό κόκκινο */
+        }
+        .column-iconophiles {
+            background-color: #e8f5e9; /* Απαλό πράσινο */
+        }
+
+        /* Στυλ για το Γλωσσάρι */
+        .glossary-term {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+        .glossary-term:last-child {
+            border-bottom: none;
+        }
+        .glossary-term strong {
+            color: #512da8;
+        }
+        .glossary-term em {
+            color: #777;
+            font-size: 0.95em;
+        }
+        
+        /* Κουμπί γενικής χρήσης */
+        button {
+            background-color: #673ab7;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+        button:hover {
+            background-color: #512da8;
+        }
+
+        /* Στυλ για το κουμπί εξάσκησης */
+        .practice-link-container {
+            background-color: #f4f8ff;
+            border: 1px solid #cce0ff;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+        .practice-button {
+            background-color: #007bff; /* Μπλε */
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            text-decoration: none;
+        }
+        .practice-button:hover {
+            background-color: #0056b3;
+        }
+        
+        .escape-room-link {
+            display: block;
+            margin-bottom: 15px;
+        }
+        .escape-room-button {
+            background-color: #8E24AA; 
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1.1em;
+            text-decoration: none;
+            width: 90%;
+            text-align: center;
+            display: inline-block;
+            box-sizing: border-box;
+        }
+        .escape-room-button:hover {
+            background-color: #6A1B9A;
+        }
+
+        .quiz-question {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .quiz-options label {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .quiz-feedback {
+            font-weight: bold;
+            display: none;
+            margin-top: 10px;
+        }
+        
+        /* ΣΤΥΛ ΓΙΑ ΤΙΣ ΠΗΓΕΣ */
+        .source-quote {
+            padding: 10px 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        .source-quote strong { /* Ο τίτλος της πηγής */
+            display: block;
+            font-style: normal;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        .source-quote cite { /* Η προέλευση */
+            display: block;
+            font-style: normal;
+            font-size: 0.9em;
+            color: #555;
+            margin-top: 10px;
+        }
+        .source-quote blockquote {
+            margin: 0;
+            padding: 0;
+        }
+        .source-pro { /* Για πηγές ΥΠΕΡ */
+            background: #f0f9f0;
+            border-left: 5px solid #388E3C;
+        }
+        .source-con { /* Για πηγές ΚΑΤΑ */
+            background: #fef0f0;
+            border-left: 5px solid #D32F2F;
+        }
+        .source-category { /* Ο τίτλος της κατηγορίας (H4) */
+            border-bottom-width: 2px;
+            border-bottom-style: solid;
+            padding-bottom: 5px;
+        }
+        .source-category-pro {
+            color: #388E3C;
+            border-bottom-color: #e8f5e9;
+        }
+        .source-category-con {
+            color: #D32F2F;
+            border-bottom-color: #ffebee;
+        }
+        /* ΤΕΛΟΣ ΝΕΩΝ ΣΤΥΛ */
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ccc;
+            font-size: 0.9em;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🏛️ Η Εποχή της Εικονομαχίας ⚔️</h1>
+        
+        <p class="intro">Φανταστείτε μια εποχή όπου οι άνθρωποι μάλωναν... για τις εικόνες! Όχι για φωτογραφίες στο Instagram, αλλά για τις θρησκευτικές εικόνες στις εκκλησίες. Αυτή η περίοδος, που κράτησε πάνω από 100 χρόνια στο Βυζάντιο (από τον 8ο έως τον 9ο αιώνα), ονομάστηκε Εικονομαχία.</p>
+
+        <details class="section">
+            <summary>1. Δύο Ομάδες, Δύο Απόψεις</summary>
+            <div class="details-content">
+                <p>Η κοινωνία χωρίστηκε σε δύο στρατόπεδα:</p>
+                <div class="columns">
+                    <div class="column column-iconoclasts">
+                        <h3>👎 Οι Εικονομάχοι (Αυτοί που ήταν <strong style="color: #D32F2F;">κατά</strong> των εικόνων)</h3>
+                        <p>Οι Εικονομάχοι πίστευαν ότι η προσκύνηση των εικόνων ήταν λάθος, σαν να λάτρευαν είδωλα. Έλεγαν:</p>
+                        <ul>
+                            <li>«Οι εικόνες είναι είδωλα! Δεν πρέπει να προσκυνούμε πράγματα φτιαγμένα από ανθρώπινα χέρια.»</li>
+                            <li>Είχαν επηρεαστεί από άλλες θρησκείες, όπως ο Ιουδαϊσμός και το Ισλάμ, που δεν επέτρεπαν την απεικόνιση του Θεού.</li>
+                            <li>Πίστευαν ότι οι στρατιωτικές ήττες της αυτοκρατορίας ήταν τιμωρία από τον Θεό γι' αυτή τη λατρεία.</li>
+                            <li>Ήθελαν να μειώσουν τη δύναμη των μοναχών, οι οποίοι συχνά υποστήριζαν τις εικόνες.</li>
+                        </ul>
+                    </div>
+                    <div class="column column-iconophiles">
+                        <h3>👍 Οι Εικονόφιλοι (Αυτοί που ήταν <strong style="color: #388E3C;">υπέρ</strong> των εικόνων)</h3>
+                        <p>Οι Εικονόφιλοι (ή Εικονόδουλοι) υπερασπίζονταν τις εικόνες. Ο πιο διάσημος από αυτούς ήταν ο <strong>Ιωάννης ο Δαμασκηνός</strong>. Το βασικό τους επιχείρημα ήταν:</p>
+                        <ul>
+                            <li>Δεν λατρεύουμε την εικόνα (το ξύλο ή το χρώμα), αλλά τιμούμε το πρόσωπο που απεικονίζει (τον Χριστό, την Παναγία, τους Αγίους). Αυτό λέγεται <strong>τιμητική προσκύνηση</strong>.</li>
+                            <li>Όπως τιμούμε τον Σταυρό, που ήταν όργανο του πάθους του Χριστού, έτσι μπορούμε να τιμούμε και την εικόνα Του.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </details>
+
+        <details class="section">
+            <summary>🤔 2. Γιατί Ξεκίνησε; (Τα Βασικά Αίτια)</summary>
+            <div class="details-content">
+                <p>Δεν υπήρχε μόνο ένας λόγος. Ήταν ένας συνδυασμός από πολλούς παράγοντες που οδήγησαν στην Εικονομαχία:</p>
+                <ul>
+                    <li><strong>Θρησκευτικοί Λόγοι:</strong> Κάποιοι (όπως ο αυτοκράτορας Λέων Γ') πίστευαν ότι η λατρεία των εικόνων ήταν ειδωλολατρία. Επηρεάστηκαν από τον Ιουδαϊσμό και το Ισλάμ, που απαγόρευαν αυστηρά τις εικόνες.</li>
+                    <li><strong>Πολιτικοί & Στρατιωτικοί Λόγοι:</strong> Η αυτοκρατορία έχανε συνεχώς μάχες (π.χ., από τους Άραβες). Ο αυτοκράτορας πίστευε ότι ο Θεός τιμωρούσε τους Βυζαντινούς για τις «ειδωλολατρικές» εικόνες και ήθελε να κερδίσει ξανά την εύνοιά Του.</li>
+                    <li><strong>Κοινωνικοί Λόγοι:</strong> Τα μοναστήρια (που ήταν υπέρ των εικόνων) είχαν αποκτήσει τεράστια δύναμη και περιουσία. Ορισμένοι αυτοκράτορες ήθελαν να μειώσουν αυτή τη δύναμη και να πάρουν τις περιουσίες τους για να χρηματοδοτήσουν τον στρατό.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="section">
+            <summary>📜 3. Τι συνέβη τελικά; (Η Πορεία της Έριδας)</summary>
+            <div class="details-content">
+                <p>Η διαμάχη αυτή δεν ήταν απλώς μια συζήτηση. Είχε βία, διωγμούς και κατέστρεψε πολλά έργα τέχνης.</p>
+                <ol>
+                    <li><strong>Πρώτη Φάση (726-787 μ.Χ.):</strong> Ξεκίνησε από τους αυτοκράτορες <strong>Λέοντα Γ'</strong> και <strong>Κωνσταντίνο Ε'</strong>. Διέταξαν την καταστροφή των εικόνων. Πολλοί εικονόφιλοι (ειδικά μοναχοί) διώχθηκαν, φυλακίστηκαν ή τους πήραν τις περιουσίες.</li>
+                    <li><strong>Η Πρώτη Αναστήλωση (787 μ.Χ.):</strong> Η Αυτοκράτειρα Ειρήνη (που κυβερνούσε τότε) συγκάλεσε την <strong>Ζ' Οικουμενική Σύνοδο</strong>, η οποία αποφάσισε ότι οι εικόνες έπρεπε να επιστρέψουν.</li>
+                    <li><strong>Δεύτερη Φάση (815-843 μ.Χ.):</strong> Η ειρήνη δεν κράτησε πολύ. Νέοι αυτοκράτορες ξανάρχισαν τον πόλεμο κατά των εικόνων.</li>
+                    <li><strong>Η Οριστική Νίκη (843 μ.Χ.):</strong> Τελικά, η Αυτοκράτειρα Θεοδώρα σταμάτησε οριστικά την Εικονομαχία. Οι εικόνες ξαναμπήκαν στις εκκλησίες. Αυτό το γεγονός γιορτάζουμε μέχρι σήμερα ως την <strong>Κυριακή της Ορθοδοξίας</strong>.</li>
+                </ol>
+            </div>
+        </details>
+
+        <details class="section">
+            <summary>📉 4. Ποιες ήταν οι συνέπειες;</summary>
+            <div class="details-content">
+                <div class="highlight">
+                    <ul>
+                        <li><strong>Καταστροφή Τέχνης:</strong> Πολλές πολύτιμες εικόνες και ψηφιδωτά καταστράφηκαν για πάντα.</li>
+                        <li><strong>Νέα Τέχνη:</strong> Την περίοδο της Εικονομαχίας, οι εκκλησίες διακοσμούνταν με πουλιά, ζώα και σχέδια, αντί για θρησκευτικές παραστάσεις.</li>
+                        <li><strong>Πολιτική Αναταραχή:</strong> Η αυτοκρατορία χωρίστηκε και υπήρξε μεγάλη αναστάτωση.</li>
+                    </ul>
+                </div>
+
+                <div class="practice-link-container">
+                    <p style="margin-top: 0; font-weight: bold;">🧠 Κάνε εξάσκηση στη διάκριση ανάμεσα σε Αίτια, Γεγονότα, Συνέπειες!</p>
+                    <p>Κάνε κλικ στον παρακάτω σύνδεσμο για τη διαδραστική άσκηση:</p>
+                    <a href="https://domvros-his.github.io/iconoclasm-causes/" target="_blank" rel="noopener noreferrer">
+                        <button class="practice-button">Άσκηση (Ανοίγει σε νέα καρτέλα)</button>
+                    </a>
+                </div>
+
+            </div>
+        </details>
+
+        <details class="section">
+            <summary>💡 5. Γλωσσάρι: Τι σημαίνουν αυτές οι λέξεις;</summary>
+            <div class="details-content">
+                <p>Κάποιες λέξεις σε αυτό το κεφάλαιο μπορεί να σου φαίνονται άγνωστες. Ας δούμε τι σημαίνουν!</p>
+                
+                <div class="glossary-term">
+                    <p><strong>Έριδα (η)</strong></p>
+                    <p>Σημαίνει μια έντονη διαφωνία, ένας μεγάλος καβγάς ή μια σύγκρουση. Ο τίτλος του μαθήματος είναι «Οι έριδες για το ζήτημα των εικόνων», δηλαδή οι μεγάλες διαφωνίες που ξέσπασαν γι' αυτό το θέμα.</p>
+                </div>
+                
+                <div class="glossary-term">
+                    <p><strong>Εικονομαχία (η)</strong></p>
+                    <p>Είναι η διαμάχη για τις εικόνες. <em>(Ετυμολογία: Από τις λέξεις <strong>εικόνα</strong> + <strong>μάχη</strong>, δηλαδή ο "πόλεμος των εικόνων".)</em></p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Εικονομάχος (ο)</strong></p>
+                    <p>Αυτός που ήταν εναντίον των εικόνων και ήθελε να τις καταστρέψει. <em>(Ετυμολογία: Από τις λέξεις <strong>εικόνα</strong> + <strong>μάχομαι</strong>, αυτός που "μάχεται τις εικόνες".)</em></p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Εικονοκλάστης (ο)</strong></p>
+                    <p>Σημαίνει «αυτός που σπάει τις εικόνες». Είναι άλλη μια λέξη για τον Εικονομάχο. <em>(Ετυμολογία: Από τις λέξεις <strong>εικόνα</strong> + <strong>κλάω/κλῶ</strong> (που σημαίνει σπάζω).)</em></p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Εικονόφιλος (ο)</strong></p>
+                    <p>Αυτός που αγαπούσε και υποστήριζε τις εικόνες. Λέγεται επίσης και <strong>Εικονόδουλος</strong> (εικόνα + δούλος, δηλαδή αυτός που "υπηρετεί" και τιμά τις εικόνες). <em>(Ετυμολογία: Από τις λέξεις <strong>εικόνα</strong> + <strong>φίλος</strong>.)</em></p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Εικονολάτρης (ο)</strong></p>
+                    <p>Σημαίνει «αυτός που λατρεύει τις εικόνες». Ήταν ένας αρνητικός χαρακτηρισμός που χρησιμοποιούσαν οι Εικονομάχοι για τους Εικονόφιλους, κατηγορώντας τους για ειδωλολατρία. <em>(Ετυμολογία: Από τις λέξεις <strong>εικόνα</strong> + <strong>λατρεύω</strong>.)</em></p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Ανεικονικός (επίθετο)</strong></p>
+                    <p>Αυτός που είναι αντίθετος στην ίδια την ιδέα της απεικόνισης του Θεού. Οι "ανεικονικές αντιλήψεις" είναι οι ιδέες που λένε ότι δεν πρέπει να φτιάχνουμε καθόλου εικόνες θρησκευτικού περιεχομένου. <em>(Ετυμολογία: Από το <strong>α-</strong> (που σημαίνει "δεν") + <strong>εικονικός</strong> (αυτός που έχει σχέση με την εικόνα).)</em></p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Τιμητική προσκύνηση (η)</strong></p>
+                    <p>Το βασικό επιχείρημα των εικονόφιλων. Σημαίνει ότι δεν λατρεύουμε την εικόνα σαν να ήταν θεός, αλλά δείχνουμε <strong>τιμή</strong> και σεβασμό στο πρόσωπο που αυτή απεικονίζει (π.χ. τον Χριστό). Η λατρεία, έλεγαν, πηγαίνει μόνο στον Θεό.</p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Πρωτεργάτης (ο)</strong></p>
+                    <p>Αυτός που δουλεύει πρώτος για κάτι, που ξεκινά μια κίνηση ή μια προσπάθεια. Στο μάθημα, οι αυτοκράτορες Λέων Γ' και Κωνσταντίνος Ε' ήταν οι πρωτεργάτες της Εικονομαχίας. <em>(Ετυμολογία: Από τις λέξεις <strong>πρώτος</strong> + <strong>εργάτης</strong>.)</em></p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Δεισιδαιμονία (η)</strong></p>
+                    <p>Η (λανθασμένη) πίστη ότι διάφορα αντικείμενα (π.χ. φυλαχτά ή, όπως πίστευαν οι εικονομάχοι, οι εικόνες) έχουν μαγικές ή υπερφυσικές δυνάμεις από μόνα τους. <em>(Ετυμολογία: Από τις λέξεις <strong>δέος</strong> (φόβος) + <strong>δαίμων</strong> (πνεύμα).)</em></p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Χαλιφάτο (το)</strong></p>
+                    <p>Η μεγάλη μουσουλμανική αυτοκρατορία που κυβερνιόταν από τον Χαλίφη (τον θρησκευτικό και πολιτικό ηγέτη, διάδοχο του Μωάμεθ). Το Βυζάντιο πολεμούσε συχνά με το Αραβικό Χαλιφάτο. <em>(Ετυμολογία: Από την αραβική λέξη "Khalifa" (διάδοχος).)</em></p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Αποκατάσταση & Αναστήλωση των εικόνων</strong></p>
+                    <p>Είναι η επίσημη απόφαση να επιστρέψουν οι εικόνες στις εκκλησίες. «Αποκατάσταση» σημαίνει ότι τις έφεραν πίσω στην προηγούμενη κατάστασή τους. «Αναστήλωση» σημαίνει ότι τις «έστησαν ξανά» στις θέσεις τους. Γιορτάζουμε την οριστική αναστήλωση την Κυριακή της Ορθοδοξίας.</p>
+                </div>
+
+                <div class="glossary-term">
+                    <p><strong>Γόνιμη συνεργασία</strong></p>
+                    <p>Μια συνεργασία που είναι δημιουργική και φέρνει πολλά καλά αποτελέσματα (τους «καρπούς» της δουλειάς). <em>(Ετυμολογία: <strong>Γόνιμος</strong> (από το γί(γ)νομαι = γεννώ, παράγω) + <strong>συνεργασία</strong> (συν + εργασία).)</em></p>
+                </div>
+            </div>
+        </details>
+        
+        <details class="section">
+            <summary>📖 6. Δουλεύοντας με τις πηγές</summary>
+            <div class="details-content">
+                <p>Ας δούμε τι έλεγαν οι ίδιοι οι άνθρωποι της εποχής για τις εικόνες. Παρακάτω είναι οι τρεις πηγές από το υλικό σας, που δείχνουν τις δύο αντίθετες απόψεις.</p>
+                
+                <h4 class="source-category source-category-pro">ΠΗΓΗ ΥΠΕΡ ΤΩΝ ΕΙΚΟΝΩΝ (Εικονόφιλοι)</h4>
+                
+                <div class="source-quote source-pro">
+                    <strong>1. Επιχειρήματα των εικονολατρών</strong>
+                    <blockquote>
+                        «Εφόσον προσκυνώ και σέβομαι τον σταυρό και τη λόγχη, τον κάλαμο και τον σπόγγο, με τα οποία οι θεοκτόνοι Ιουδαίοι προσέβαλαν και σκότωσαν τον Κύριό μου, ...πώς να μην προσκυνήσω και τις εικόνες που κατασκευάζουν οι πιστοί με αγαθή προαίρεση και με σκοπό τη δοξολογία και την ανάμνηση των παθημάτων του Χριστού; Και εφόσον προσκυνώ την εικόνα του σταυρού που κατασκευάζεται από οποιοδήποτε υλικό, πώς να μην προσκυνήσω την εικόνα του Χριστού που κατέστησε σωτήριο τον σταυρό; Ότι δεν προσκυνώ την ύλη είναι φανερό, διότι, αν καταστραφεί το εκτύπωμα ενός σταυρού που είναι κατασκευασμένος από ξύλο, παραδίδω το ξύλο στη φωτιά. Το ίδιο συμβαίνει και με το ξύλο των εικονισμάτων, όταν αυτά καταστραφούν.»
+                    </blockquote>
+                    <cite>— Ιωάννης Δαμασκηνός, Περί εικόνων, Λόγος δεύτερος, κεφ. 19, Migne, Patrologia Graeca, τ. 94, στήλη 1305.</cite>
+                </div>
+    
+                <h4 class="source-category source-category-con">ΠΗΓΕΣ ΚΑΤΑ ΤΩΝ ΕΙΚΟΝΩΝ (Εικονομάχοι)</h4>
+    
+                <div class="source-quote source-con">
+                    <strong>2. Επιχειρήματα των εικονομάχων</strong>
+                    <blockquote>
+                        «Οι εικόνες αναπληρώνουν τα είδωλα και άρα αυτοί που τις προσκυνούν είναι ειδωλολάτρες [...]. Όμως δεν πρέπει να προσκυνούμε κατασκευάσματα των ανθρώπινων χεριών και κάθε είδους ομοίωμα [...]. Πληροφόρησέ με ποιος μας κληροδότησε αυτή την παράδοση, δηλαδή να σεβόμαστε και να προσκυνούμε κατασκευάσματα χεριών, ενώ ο Θεός απαγορεύει την προσκύνηση, και εγώ θα συμφωνήσω ότι αυτό είναι νόμος του Θεού.»
+                    </blockquote>
+                    <cite>— Από επιστολή του Λέοντος Γ΄ στον πάπα Γρηγόριο Β', Travaux et mémoires 3 (1968) 279.</cite>
+                </div>
+    
+                <div class="source-quote source-con">
+                    <strong>3. Απόψεις Λέοντος Ε΄ για την εικονολατρία</strong>
+                    <blockquote>
+                        «Γιατί οι Χριστιανοί παθαίνουν ήττες από τους εθνικούς, Επειδή λατρεύονται οι εικόνες [...]! Γι' αυτό σκοπεύω να τις καταστρέψω. [...] Οι αυτοκράτορες που δέχτηκαν και λάτρεψαν τις εικόνες πέθαναν στην εξορία ή στη μάχη. Αυτοί όμως που δεν τις λάτρεψαν πέθαναν στο κρεβάτι τους και τάφηκαν με τιμές στους αυτοκρατορικούς τάφους κοντά στο ναό των Αγ. Αποστόλων. Εγώ επιθυμώ να μιμηθώ τη δεύτερη κατηγορία και να τις καταστρέψω, για να μακροημερεύσω και εγώ και ο γιος μου και η δυναστεία μας να βασιλεύσει ως την 4η και 5η γενιά..»
+                    </blockquote>
+                    <cite>— Scriptor incertus de Leone Bardae filio, έκδ. 1. Bekker, Bonn 1842, 349.</cite>
+                </div>
+    
+            </div>
+        </details>
+        
+        <details class="section">
+            <summary>🎯 7. Quiz: Τι έμαθες;</summary>
+            <div class="details-content">
+                <p>Για να δούμε πόσο καλά τα πήγες! Διάλεξε τη σωστή απάντηση.</p>
+
+                <div class="quiz-question">
+                    <p><strong>1. Πώς ονομάζονται αυτοί που ήταν υπέρ των εικόνων;</strong></p>
+                    <div id="q1-options">
+                        <label><input type="radio" name="q1" value="a"> Εικονομάχοι</label>
+                        <label><input type="radio" name="q1" value="b"> Εικονόφιλοι</label>
+                        <label><input type="radio" name="q1" value="c"> Ανεικονικοί</label>
+                    </div>
+                    <button onclick="checkAnswer('q1', 'b')">Έλεγχος</button>
+                    <div id="q1-feedback" class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>2. Ποιος αυτοκράτορας ξεκίνησε την Εικονομαχία;</strong></p>
+                    <div id="q2-options">
+                        <label><input type="radio" name="q2" value="a"> Ιωάννης Δαμασκηνός</label>
+                        <label><input type="radio" name="q2" value="b"> Αυτοκράτειρα Θεοδώρα</label>
+                        <label><input type="radio" name="q2" value="c"> Λέων Γ' (Ίσαυρος)</label>
+                    </div>
+                    <button onclick="checkAnswer('q2', 'c')">Έλεγχος</button>
+                    <div id="q2-feedback" class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>3. Ποιο ήταν το βασικό επιχείρημα της πηγής 1 (Ιωάννης Δαμασκηνός);</strong></p>
+                    <div id="q3-options">
+                        <label><input type="radio" name="q3" value="a"> Ότι οι εικόνες κάνουν θαύματα.</label>
+                        <label><input type="radio" name="q3" value="b"> Ότι η τιμή πηγαίνει στο πρόσωπο που εικονίζεται, όχι στο υλικό.</label>
+                        <label><input type="radio" name="q3" value="c"> Ότι οι αυτοκράτορες που είχαν εικόνες πέθαιναν στη μάχη.</label>
+                    </div>
+                    <button onclick="checkAnswer('q3', 'b')">Έλεγχος</button>
+                    <div id="q3-feedback" class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>4. Ποια αυτοκράτειρα συγκάλεσε την Ζ' Οικουμενική Σύνοδο (787), που αποκατέστησε τις εικόνες για πρώτη φορά;</strong></p>
+                    <div id="q4-options">
+                        <label><input type="radio" name="q4" value="a"> Η Αυτοκράτειρα Θεοδώρα</label>
+                        <label><input type="radio" name="q4" value="b"> Η Αυτοκράτειρα Ειρήνη η Αθηναία</label>
+                        <label><input type="radio" name="q4" value="c"> Η Αυτοκράτειρα Ζωή</label>
+                    </div>
+                    <button onclick="checkAnswer('q4', 'b')">Έλεγχος</button>
+                    <div id="q4-feedback" class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>5. Τι γιορτάζουμε την Κυριακή της Ορθοδοξίας;</strong></p>
+                    <div id="q5-options">
+                        <label><input type="radio" name="q5" value="a"> Την έναρξη της Εικονομαχίας.</label>
+                        <label><input type="radio" name="q5" value="b"> Την οριστική αναστήλωση των εικόνων (843).</label>
+                        <label><input type="radio" name="q5" value="c"> Τη γέννηση του Ιωάννη Δαμασκηνού.</label>
+                    </div>
+                    <button onclick="checkAnswer('q5', 'b')">Έλεγχος</button>
+                    <div id="q5-feedback" class="quiz-feedback"></div>
+                </div>
+
+            </div>
+        </details>
+        
+        <details class="section">
+            <summary>🗝️ 8. Escape Rooms</summary>
+            <div class="details-content" style="text-align: center;">
+                <p>Δοκίμασε τις γνώσεις σου και διασκέδασε με αυτά τα ψηφιακά παιχνίδια απόδρασης!</p>
+                <div class="escape-room-link">
+                    <a href="https://docs.google.com/presentation/d/1keIWPof0MVegUFy2dwA8OepQ3j2EkaolS7oxLQEOz0Q/present?usp=sharing" target="_blank" rel="noopener noreferrer" class="escape-room-button">
+                        Έριδες για το ζήτημα των εικόνων
+                    </a>
+                </div>
+                <div class="escape-room-link">
+                    <a href="https://docs.google.com/presentation/d/1_vXT4LL7ErorS9nIKmslEnaDi7JbbZtZ8uSdxIe59y4/present?usp=sharing" target="_blank" rel="noopener noreferrer" class="escape-room-button">
+                        Η Δίκη της Εικονομαχίας
+                    </a>
+                </div>
+            </div>
+        </details>
+
+    </div>
+
+    <footer class="footer">
+        <p>✨✍️ Δημιουργία: Παναγιώτης Δόμβρος, Εκπαιδευτικός Αγγλικών-Θεατρολόγος, Με την Επιφύλαξη Παντός Δικαιώματος ✍️✨</p>
+    </footer>
+
+    <script>
+        function checkAnswer(questionId, correctValue) {
+            var options = document.getElementsByName(questionId);
+            var feedback = document.getElementById(questionId + '-feedback');
+            var selectedOption = '';
+            for (var i = 0, length = options.length; i < length; i++) {
+                if (options[i].checked) {
+                    selectedOption = options[i].value;
+                    break;
+                }
+            }
+
+            if (selectedOption === correctValue) {
+                feedback.innerHTML = "🎉 Σωστά! Μπράβο!";
+                feedback.style.color = "green";
+            } else {
+                feedback.innerHTML = "🤔 Όχι ακριβώς. Προσπάθησε ξανά!";
+                feedback.style.color = "red";
+            }
+            feedback.style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
